@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>refable - 밸런스 케어 샴푸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand: #D8E244;
+    --brand-dark: #C5CF1E;
+    --black: #1A1A1A;
+    --dark-gray: #333333;
+    --mid-gray: #666666;
+    --light-gray: #999999;
+    --border: #E5E5E5;
+    --bg-light: #F8F8F6;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--black);
+    background: var(--white);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Header ── */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header .logo {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--black);
+  }
+  .header-icons {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+    color: var(--mid-gray);
+  }
+  .header-icons span { cursor: pointer; }
+
+  /* ── Section base ── */
+  section { padding: 60px 24px; }
+  .section-brand { background: var(--brand); }
+  .section-white { background: var(--white); }
+  .section-light { background: var(--bg-light); }
+
+  /* ── Typography ── */
+  .eyebrow {
+    display: inline-block;
+    background: var(--brand);
+    padding: 4px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+  }
+  .section-brand .eyebrow {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.4;
+    margin-bottom: 16px;
+    word-break: keep-all;
+  }
+  h2 {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 14px;
+    word-break: keep-all;
+  }
+  h3 {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    word-break: keep-all;
+  }
+  .sub-text {
+    font-size: 15px;
+    color: var(--mid-gray);
+    line-height: 1.8;
+    word-break: keep-all;
+  }
+  .section-brand .sub-text { color: var(--dark-gray); }
+
+  .caption {
+    font-size: 12px;
+    color: var(--light-gray);
+    line-height: 1.6;
+  }
+
+  /* ── Section 1: Hero ── */
+  .hero { padding-top: 40px; padding-bottom: 48px; text-align: center; }
+  .hero .hook-text {
+    font-size: 15px;
+    color: var(--mid-gray);
+    margin-bottom: 8px;
+  }
+  .hero h1 { font-size: 26px; margin-bottom: 24px; }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(transparent 60%, var(--brand) 60%);
+  }
+
+  .product-hero-img {
+    width: 220px;
+    height: 340px;
+    margin: 32px auto;
+    background: linear-gradient(135deg, #f5f5f0, #e8e8e0);
+    border-radius: 120px 120px 24px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .product-hero-img::after {
+    content: 'refable\Abalance\Acare\Ashampoo';
+    white-space: pre;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--brand);
+    padding: 12px 14px;
+    line-height: 1.4;
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .product-hero-img .pump {
+    width: 30px;
+    height: 50px;
+    background: #e0e0d8;
+    border-radius: 4px 4px 0 0;
+    position: absolute;
+    top: -10px;
+  }
+
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--light-gray);
+    margin-top: 8px;
+    font-style: italic;
+  }
+  .product-name-kr {
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  .volume {
+    font-size: 13px;
+    color: var(--light-gray);
+    margin-top: 2px;
+  }
+
+  /* Price */
+  .price-area {
+    margin-top: 24px;
+    padding: 20px;
+    background: var(--bg-light);
+    border-radius: 12px;
+  }
+  .price-original {
+    font-size: 14px;
+    color: var(--light-gray);
+    text-decoration: line-through;
+  }
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .price-discount {
+    font-size: 24px;
+    font-weight: 900;
+    color: #E04545;
+  }
+  .price-final {
+    font-size: 24px;
+    font-weight: 900;
+  }
+  .price-badge {
+    display: inline-block;
+    margin-top: 8px;
+    background: var(--brand);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+
+  /* ── CTA Button ── */
+  .cta-group {
+    padding: 16px 24px 20px;
+    display: flex;
+    gap: 10px;
+  }
+  .cta-group.sticky {
+    position: sticky;
+    bottom: 0;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    z-index: 90;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+  }
+  .btn-cart {
+    flex: 1;
+    padding: 16px;
+    border: 2px solid var(--black);
+    background: var(--white);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .btn-cart:hover { background: var(--bg-light); }
+  .btn-buy {
+    flex: 2;
+    padding: 16px;
+    border: none;
+    background: var(--black);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .btn-buy:hover { background: #333; }
+  .btn-full {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    background: var(--black);
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 8px;
+    margin-top: 24px;
+    transition: all 0.2s;
+  }
+  .btn-full:hover { background: #333; }
+
+  /* ── Section 2: Target ── */
+  .target-list {
+    margin-top: 24px;
+  }
+  .target-item {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    line-height: 1.6;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .target-item:last-child { border-bottom: none; }
+  .target-check {
+    width: 22px;
+    height: 22px;
+    background: var(--brand);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  /* ── Section 3: WHY ── */
+  .why-question {
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 32px;
+    word-break: keep-all;
+  }
+
+  .icon-row {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin: 32px 0;
+  }
+  .icon-item {
+    text-align: center;
+  }
+  .icon-circle {
+    width: 72px;
+    height: 72px;
+    border: 2px solid var(--black);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px;
+    font-size: 24px;
+  }
+  .icon-label {
+    font-size: 12px;
+    color: var(--mid-gray);
+  }
+
+  /* Cycle diagram */
+  .cycle-wrap {
+    margin: 40px auto;
+    max-width: 320px;
+    text-align: center;
+  }
+  .cycle-diagram {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin: 0 auto;
+  }
+  .cycle-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    background: var(--brand);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .cycle-node {
+    position: absolute;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dark-gray);
+    text-align: center;
+    line-height: 1.4;
+  }
+  .cycle-node:nth-child(2) { top: -8px; left: 50%; transform: translateX(-50%); }
+  .cycle-node:nth-child(3) { top: 50%; right: -40px; transform: translateY(-50%); }
+  .cycle-node:nth-child(4) { bottom: -8px; left: 50%; transform: translateX(-50%); }
+  .cycle-node:nth-child(5) { top: 50%; left: -40px; transform: translateY(-50%); }
+
+  .cycle-arrow {
+    position: absolute;
+    color: var(--light-gray);
+    font-size: 18px;
+  }
+  .cycle-arrow:nth-child(6) { top: 20px; right: 20px; transform: rotate(45deg); }
+  .cycle-arrow:nth-child(7) { bottom: 20px; right: 20px; transform: rotate(135deg); }
+  .cycle-arrow:nth-child(8) { bottom: 20px; left: 20px; transform: rotate(225deg); }
+  .cycle-arrow:nth-child(9) { top: 20px; left: 20px; transform: rotate(315deg); }
+
+  .problem-statement {
+    text-align: center;
+    margin-top: 32px;
+  }
+  .problem-statement p {
+    font-size: 14px;
+    color: var(--mid-gray);
+    margin-bottom: 8px;
+  }
+
+  /* ── Section 4: Solution ── */
+  .benefit-cards {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px 24px;
+    margin-top: 24px;
+    text-align: center;
+  }
+  .benefit-line {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .process-steps {
+    display: flex;
+    gap: 10px;
+    margin-top: 32px;
+  }
+  .process-step {
+    flex: 1;
+    text-align: center;
+    background: var(--brand);
+    border-radius: 12px;
+    padding: 20px 8px;
+  }
+  .process-step .step-num {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.6;
+    margin-bottom: 8px;
+  }
+  .process-step .step-title {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .process-step .step-sub {
+    font-size: 12px;
+    color: var(--dark-gray);
+  }
+
+  /* ── Section 5: Ingredient ── */
+  .ingredient-card {
+    background: var(--bg-light);
+    border-radius: 16px;
+    padding: 28px 24px;
+    margin-top: 24px;
+    text-align: center;
+  }
+  .ingredient-card .ing-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .ingredient-card .ing-desc {
+    font-size: 13px;
+    color: var(--mid-gray);
+    line-height: 1.7;
+  }
+
+  .effect-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .effect-item {
+    flex: 1;
+    text-align: center;
+    padding: 20px 8px;
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .effect-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--brand);
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  .effect-item .effect-title {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  /* ── Section 6: Clinical ── */
+  .clinical-grid {
+    margin-top: 28px;
+  }
+  .clinical-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .clinical-item:last-child { border-bottom: none; }
+  .clinical-label {
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .clinical-value {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--black);
+  }
+  .clinical-value span {
+    font-size: 16px;
+  }
+  .clinical-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  .clinical-bar-fill {
+    height: 100%;
+    background: var(--brand);
+    border-radius: 2px;
+    animation: barGrow 1.5s ease-out;
+  }
+  @keyframes barGrow {
+    from { width: 0; }
+  }
+
+  /* ── Section 7: Experience ── */
+  .ph-bar-wrap {
+    margin: 32px 0;
+    text-align: center;
+  }
+  .ph-bar {
+    display: flex;
+    height: 40px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 16px 0 8px;
+  }
+  .ph-segment {
+    flex: 1;
+    background: var(--brand);
+    opacity: 0.4;
+    transition: opacity 0.3s;
+  }
+  .ph-segment.active {
+    opacity: 1;
+    position: relative;
+  }
+  .ph-segment.active::after {
+    content: 'refable';
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 11px;
+    font-weight: 700;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .ph-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--light-gray);
+  }
+
+  .scent-card {
+    margin-top: 40px;
+    background: linear-gradient(135deg, #4a6741, #2d4028);
+    border-radius: 16px;
+    padding: 32px 24px;
+    color: var(--white);
+    text-align: center;
+  }
+  .scent-card h3 { color: var(--white); margin-bottom: 4px; }
+  .scent-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    font-style: italic;
+    margin: 16px 0 4px;
+    color: var(--brand);
+  }
+  .scent-desc {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 24px;
+  }
+  .scent-notes {
+    display: flex;
+    justify-content: space-around;
+    font-size: 12px;
+    text-align: center;
+  }
+  .scent-note-label {
+    opacity: 0.5;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    font-size: 10px;
+  }
+  .scent-note-value {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* ── Section 8: Reviews ── */
+  .review-summary {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .review-stars {
+    font-size: 28px;
+    color: var(--brand-dark);
+    letter-spacing: 4px;
+    margin-bottom: 4px;
+  }
+  .review-score {
+    font-size: 36px;
+    font-weight: 900;
+  }
+  .review-count {
+    font-size: 14px;
+    color: var(--light-gray);
+    margin-top: 4px;
+  }
+
+  .review-card {
+    background: var(--bg-light);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 12px;
+  }
+  .review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .reviewer-name {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .review-date {
+    font-size: 12px;
+    color: var(--light-gray);
+  }
+  .review-card-stars {
+    color: var(--brand-dark);
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  .review-text {
+    font-size: 14px;
+    color: var(--dark-gray);
+    line-height: 1.7;
+  }
+  .review-tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+    background: var(--white);
+    padding: 4px 10px;
+    border-radius: 4px;
+    color: var(--mid-gray);
+  }
+
+  /* ── Section 9: How to Use ── */
+  .how-step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 28px;
+    align-items: flex-start;
+  }
+  .how-num {
+    width: 32px;
+    height: 32px;
+    background: var(--brand);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .how-content h3 {
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .how-content p {
+    font-size: 13px;
+    color: var(--mid-gray);
+    line-height: 1.6;
+  }
+
+  /* ── Section 10: Info ── */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  .info-table tr {
+    border-bottom: 1px solid var(--border);
+  }
+  .info-table th {
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--light-gray);
+    padding: 14px 0;
+    width: 100px;
+    vertical-align: top;
+  }
+  .info-table td {
+    font-size: 13px;
+    padding: 14px 0;
+    color: var(--dark-gray);
+    line-height: 1.6;
+  }
+
+  .trust-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .trust-badge {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--mid-gray);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .trust-badge .badge-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--brand);
+    border-radius: 50%;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    height: 8px;
+    background: var(--bg-light);
+  }
+
+  /* ── Footer ── */
+  .footer {
+    padding: 40px 24px;
+    background: var(--black);
+    color: var(--light-gray);
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: center;
+  }
+  .footer .logo {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  /* ── Floating CTA ── */
+  .floating-cta {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+  }
+
+  /* ── Utilities ── */
+  .text-center { text-align: center; }
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-24 { margin-top: 24px; }
+  .mt-32 { margin-top: 32px; }
+  .mt-40 { margin-top: 40px; }
+  .mb-60 { margin-bottom: 60px; }
+
+  /* bottom padding for floating CTA */
+  .page-bottom { padding-bottom: 80px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     HEADER
+     ═══════════════════════════════════════ -->
+<header class="header">
+  <div class="logo">refable</div>
+  <div class="header-icons">
+    <span>검색</span>
+    <span>장바구니</span>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════
+     [1] HERO - 훅 + 제품 + 가격
+     BIAS: Block (주의 끌기, Unexpected)
+     ═══════════════════════════════════════ -->
+<section class="hero section-white">
+  <p class="hook-text">두피 이야기 (1)</p>
+  <h1>
+    당신의 두피는<br>
+    지성도, 건성도 아닙니다.<br>
+    <em>'불균형 복합성'</em>입니다.
+  </h1>
+
+  <div class="product-hero-img">
+    <div class="pump"></div>
+  </div>
+
+  <p class="product-name">refable balance care shampoo</p>
+  <p class="product-name-kr">밸런스 케어 샴푸</p>
+  <p class="volume">500ml</p>
+
+  <div class="price-area">
+    <p class="price-original">38,000원</p>
+    <div class="price-row">
+      <span class="price-discount">30%</span>
+      <span class="price-final">26,600원</span>
+    </div>
+    <span class="price-badge">런칭 특가</span>
+  </div>
+</section>
+
+<div class="cta-group">
+  <button class="btn-cart">장바구니</button>
+  <button class="btn-buy">바로 구매하기</button>
+</div>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════════════════════════
+     [2] 추천 대상 (타겟 공감)
+     BIAS: Block (신념 확인) + Interpret
+     ═══════════════════════════════════════ -->
+<section class="section-white">
+  <span class="eyebrow">이런 고민, 하고 계신가요?</span>
+
+  <div class="target-list">
+    <div class="target-item">
+      <div class="target-check">&#10003;</div>
+      <span>여러 샴푸를 써도 두피 컨디션 개선이 되지 않는 분</span>
+    </div>
+    <div class="target-item">
+      <div class="target-check">&#10003;</div>
+      <span>두피 상태가 잠깐 좋아졌다가도, 다시 트러블이 반복되는 분</span>
+    </div>
+    <div class="target-item">
+      <div class="target-check">&#10003;</div>
+      <span>번들거림, 각질, 가려움이 함께 고민인 분</span>
+    </div>
+    <div class="target-item">
+      <div class="target-check">&#10003;</div>
+      <span>자극적인 솔루션보다 매일 쓸 수 있는 데일리 케어를 찾는 분</span>
+    </div>
+    <div class="target-item">
+      <div class="target-check">&#10003;</div>
+      <span>두피 환경을 근본부터 안정시키고 싶은 분</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════════════════════════
+     [3] WHY - 문제 제기
+     BIAS: Interpret (호기심 갭)
+     ═══════════════════════════════════════ -->
+<section class="section-white">
+  <span class="eyebrow">WHY refable</span>
+
+  <p class="why-question">
+    지성이면 세정,<br>건성이면 보습.<br>
+    <span style="font-weight:400; font-size:16px; color:var(--mid-gray);">
+      이게 정말 답일까요?
+    </span>
+  </p>
+
+  <div class="icon-row">
+    <div class="icon-item">
+      <div class="icon-circle">&#128167;</div>
+      <p class="icon-label">피지</p>
+    </div>
+    <div class="icon-item">
+      <div class="icon-circle">&#127790;</div>
+      <p class="icon-label">미세먼지</p>
+    </div>
+    <div class="icon-item">
+      <div class="icon-circle">&#10052;</div>
+      <p class="icon-label">환경 변화</p>
+    </div>
+  </div>
+
+  <p class="sub-text text-center">
+    우리의 두피 컨디션은 하루에도<br>
+    피지, 땀, 미세먼지, 스트레스 등에 의해 계속 변합니다.
+  </p>
+
+  <!-- Cycle Diagram -->
+  <div class="cycle-wrap">
+    <div class="cycle-diagram">
+      <div class="cycle-center">두피 환경<br>불균형의<br>악순환</div>
+      <div class="cycle-node">염증이<br>심해지고</div>
+      <div class="cycle-node">각질이<br>쌓이고</div>
+      <div class="cycle-node">모공이<br>막히고</div>
+      <div class="cycle-node">피지 분비가<br>과해지고</div>
+      <span class="cycle-arrow">&#10230;</span>
+      <span class="cycle-arrow">&#10230;</span>
+      <span class="cycle-arrow">&#10230;</span>
+      <span class="cycle-arrow">&#10230;</span>
+    </div>
+  </div>
+
+  <div class="problem-statement">
+    <p>우리는 두피를 단순하게 타입으로 나누고 관리하려 합니다.</p>
+    <h2>하지만, 진짜 문제는<br>두피의 타입이 아니라<br>'두피 환경의 불균형'입니다.</h2>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════════════════════════
+     [4] 솔루션 + 3단계 프로세스
+     BIAS: Interpret (명확한 혜택)
+     ═══════════════════════════════════════ -->
+<section class="section-brand">
+  <span class="eyebrow section-brand">SOLUTION</span>
+
+  <h2>리페이블은<br>타입을 나누지 않습니다.</h2>
+  <p class="sub-text">
+    두피 타입을 나누는 대신,<br>
+    두피 환경을 건강하게 되돌리는 것에 집중했습니다.
+  </p>
+
+  <div class="benefit-cards">
+    <p class="sub-text" style="margin-bottom:16px; color:var(--mid-gray);">균형 잡힌 두피 환경이 만들어지면</p>
+    <p class="benefit-line">유분은 과하지 않게.</p>
+    <p class="benefit-line">건조함은 당기지 않게.</p>
+    <p class="benefit-line">문제는 반복되지 않게.</p>
+  </div>
+
+  <div class="process-steps">
+    <div class="process-step">
+      <p class="step-num">POINT 1</p>
+      <p class="step-title">두피환경</p>
+      <p class="step-sub">밸런스 케어</p>
+    </div>
+    <div class="process-step">
+      <p class="step-num">POINT 2</p>
+      <p class="step-title">진정</p>
+      <p class="step-sub">밸런스 케어</p>
+    </div>
+    <div class="process-step">
+      <p class="step-num">POINT 3</p>
+      <p class="step-title">데일리</p>
+      <p class="step-sub">밸런스 케어</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     [5] 핵심 성분 - EquiScalp
+     BIAS: Interpret (신뢰 구축)
+     ═══════════════════════════════════════ -->
+<section class="section-white">
+  <span class="eyebrow">POINT 1</span>
+  <h2>두피 미생물 환경을 지켜주는<br>진짜 밸런스</h2>
+  <p class="sub-text">
+    리페이블의 핵심 원료인 EquiScalp&#8482; 사과 캘러스 추출물은<br>
+    두피 미생물 균형을 유지하며 건강한 두피 컨디션을 만들어줍니다.
+  </p>
+
+  <div class="ingredient-card">
+    <p class="ing-name">EquiScalp&#8482;</p>
+    <p class="ing-desc">
+      사과 캘러스 줄기세포를 배양해 얻은 활성 성분을 기반으로 한<br>
+      두피 항상성(Homeostasis) 회복 컨셉 원료
+    </p>
+  </div>
+
+  <div class="effect-row">
+    <div class="effect-item">
+      <div class="effect-icon">&#128170;</div>
+      <p class="effect-title">염증 반응<br>감소 유도</p>
+    </div>
+    <div class="effect-item">
+      <div class="effect-icon">&#128737;</div>
+      <p class="effect-title">두피 산화<br>방지</p>
+    </div>
+    <div class="effect-item">
+      <div class="effect-icon">&#9878;</div>
+      <p class="effect-title">히스타민<br>분비 억제</p>
+    </div>
+  </div>
+
+  <p class="caption text-center mt-16">*원료적 특성에 한함</p>
+
+  <!-- POINT 2 -->
+  <div class="mt-40">
+    <span class="eyebrow">POINT 2</span>
+    <h2>두피 장벽을 탄탄하게,<br>진정 &amp; 보호 포뮬러</h2>
+    <p class="sub-text">
+      외부 자극에 쉽게 예민해지는 두피를 위해<br>
+      자극은 줄이고, 보호는 강화했습니다.
+    </p>
+
+    <div class="effect-row mt-24">
+      <div class="effect-item">
+        <div class="effect-icon">&#128737;</div>
+        <p class="effect-title">장벽 강화<br><span style="font-size:11px;color:var(--light-gray);">판테놀</span></p>
+      </div>
+      <div class="effect-item">
+        <div class="effect-icon">&#127807;</div>
+        <p class="effect-title">자극 완화<br><span style="font-size:11px;color:var(--light-gray);">병풀추출물</span></p>
+      </div>
+      <div class="effect-item">
+        <div class="effect-icon">&#128167;</div>
+        <p class="effect-title">보습 유지<br><span style="font-size:11px;color:var(--light-gray);">히알루론산</span></p>
+      </div>
+    </div>
+    <p class="caption text-center mt-16">*원료적 특성에 한함</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════════════════════════
+     [6] 임상 데이터
+     BIAS: Act (사회적 증거)
+     ═══════════════════════════════════════ -->
+<section class="section-white">
+  <span class="eyebrow">임상 테스트 결과</span>
+  <h2>직접 확인한 변화</h2>
+  <p class="sub-text">사용 전 대비 개선율</p>
+
+  <div class="clinical-grid">
+    <div class="clinical-item">
+      <div>
+        <p class="clinical-label">두피 피지(유분) 개선</p>
+        <div class="clinical-bar"><div class="clinical-bar-fill" style="width:96.5%"></div></div>
+      </div>
+      <p class="clinical-value">193.0<span>%</span></p>
+    </div>
+    <div class="clinical-item">
+      <div>
+        <p class="clinical-label">두피 가려움 개선</p>
+        <div class="clinical-bar"><div class="clinical-bar-fill" style="width:83.5%"></div></div>
+      </div>
+      <p class="clinical-value">167.0<span>%</span></p>
+    </div>
+    <div class="clinical-item">
+      <div>
+        <p class="clinical-label">빠지는 모발 수 개선</p>
+        <div class="clinical-bar"><div class="clinical-bar-fill" style="width:82.3%"></div></div>
+      </div>
+      <p class="clinical-value">164.7<span>%</span></p>
+    </div>
+    <div class="clinical-item">
+      <div>
+        <p class="clinical-label">두피 각질 개선</p>
+        <div class="clinical-bar"><div class="clinical-bar-fill" style="width:59.9%"></div></div>
+      </div>
+      <p class="clinical-value">119.8<span>%</span></p>
+    </div>
+    <div class="clinical-item">
+      <div>
+        <p class="clinical-label">24시간 후 피지 억제 유지력</p>
+        <div class="clinical-bar"><div class="clinical-bar-fill" style="width:68.6%"></div></div>
+      </div>
+      <p class="clinical-value">-68.6<span>%</span></p>
+    </div>
+  </div>
+
+  <p class="caption mt-16">
+    *사용 전 (100%) 대비 개선율<br>
+    *시험 기관: 피앤케이피부임상연구센터 / (주)글로벌표준인증원 GSC안티테이징랩<br>
+    *시험 기간: 2025.01.13 ~ 2025.05.16<br>
+    *시험 대상: 만 19세 이상 65세 미만 성인 여성 22명<br>
+    *임상시험 결과로 개인차가 있을 수 있음
+  </p>
+
+  <button class="btn-full">지금 구매하기</button>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════════════════════════
+     [7] 사용 경험 - pH / 향 / 거품
+     BIAS: Store (감각적 기억)
+     ═══════════════════════════════════════ -->
+<section class="section-white">
+  <span class="eyebrow">POINT 3</span>
+  <h2>매일 사용해도<br>무너지지 않는 두피 습관</h2>
+  <p class="sub-text">
+    부담은 덜어내고, 편안함은 더하고.<br>
+    매일 사용하는 샴푸 루틴의 완성은,<br>
+    편안한 사용감에서 시작됩니다.
+  </p>
+
+  <!-- pH -->
+  <div class="ph-bar-wrap mt-40">
+    <h3>두피와 가장 가까운 pH 밸런스</h3>
+    <p class="sub-text" style="font-size:13px;">
+      자연 상태의 건강한 두피 환경인<br>
+      pH 4.5~5.5 수준의 약산성 밸런스
+    </p>
+    <div class="ph-bar">
+      <div class="ph-segment"></div>
+      <div class="ph-segment"></div>
+      <div class="ph-segment"></div>
+      <div class="ph-segment"></div>
+      <div class="ph-segment active"></div>
+      <div class="ph-segment" style="background:var(--border);"></div>
+      <div class="ph-segment" style="background:var(--border);"></div>
+      <div class="ph-segment" style="background:var(--border);"></div>
+      <div class="ph-segment" style="background:var(--border);"></div>
+      <div class="ph-segment" style="background:var(--border);"></div>
+    </div>
+    <div class="ph-labels">
+      <span>산성 (Acidic)</span>
+      <span>알칼리성 (Alkaline)</span>
+    </div>
+  </div>
+
+  <!-- Scent -->
+  <div class="scent-card">
+    <h3>클린하게 퍼지는 시트러스 노트</h3>
+    <p class="scent-name">sunlit grove</p>
+    <p class="scent-desc">"햇살이 가득 비치는 작은 숲의 싱그러움"</p>
+    <div class="scent-notes">
+      <div>
+        <p class="scent-note-label">TOP</p>
+        <p class="scent-note-value">apple<br>citrus</p>
+      </div>
+      <div>
+        <p class="scent-note-label">MIDDLE</p>
+        <p class="scent-note-value">freesia<br>jasmin</p>
+      </div>
+      <div>
+        <p class="scent-note-label">BASE</p>
+        <p class="scent-note-value">musk<br>sandalwood</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════════════════════════
+     [8] 사회적 증거 - 리뷰
+     BIAS: Act (사회적 증거, 넛지)
+     ═══════════════════════════════════════ -->
+<section class="section-white">
+  <span class="eyebrow">REVIEWS</span>
+  <h2>실제 사용자 후기</h2>
+
+  <div class="review-summary mt-24">
+    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <p class="review-score">4.9</p>
+    <p class="review-count">22명 참여</p>
+  </div>
+
+  <div class="review-card">
+    <div class="review-header">
+      <span class="reviewer-name">김**</span>
+      <span class="review-date">2025.05.20</span>
+    </div>
+    <div class="review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <p class="review-text">
+      지성이라 매일 머리를 감아도 오후만 되면 기름지고 냄새도 났는데,
+      이 샴푸 쓰고 나서 확실히 저녁까지 산뜻한 느낌이 유지돼요.
+      각질도 줄었고, 두피가 전체적으로 편안해진 느낌입니다.
+    </p>
+    <span class="review-tag">두피 유분 고민</span>
+  </div>
+
+  <div class="review-card">
+    <div class="review-header">
+      <span class="reviewer-name">이**</span>
+      <span class="review-date">2025.05.18</span>
+    </div>
+    <div class="review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <p class="review-text">
+      두피가 예민해서 샴푸 바꿀 때마다 트러블이 났는데,
+      이건 자극 없이 순하면서도 세정력은 확실해요.
+      향도 은은하고 좋아서 매일 쓰기에 부담이 없어요.
+    </p>
+    <span class="review-tag">민감성 두피</span>
+  </div>
+
+  <div class="review-card">
+    <div class="review-header">
+      <span class="reviewer-name">박**</span>
+      <span class="review-date">2025.05.15</span>
+    </div>
+    <div class="review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+    <p class="review-text">
+      가려움이 심해서 두피 전용 샴푸만 찾아다녔는데,
+      이건 기능성 느낌 없이 자연스러우면서 가려움이 확실히 줄었어요.
+      거품도 잘 나고 헹굼도 깔끔합니다.
+    </p>
+    <span class="review-tag">두피 가려움 고민</span>
+  </div>
+
+  <p class="caption text-center mt-16">*임상시험 참여자 실사용 후기이며, 개인에 따라 차이가 있을 수 있습니다.</p>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════════════════════════
+     [9] HOW TO USE
+     BIAS: Store (안심시키기)
+     ═══════════════════════════════════════ -->
+<section class="section-light">
+  <span class="eyebrow">HOW TO USE</span>
+  <h2>사용 방법</h2>
+
+  <div class="mt-32">
+    <div class="how-step">
+      <div class="how-num">1</div>
+      <div class="how-content">
+        <h3>미온수로 두피와 모발을 충분히 적셔주세요</h3>
+        <p>두피의 노폐물과 잔여 유분을 부드럽게 불려<br>세정 성분이 고르게 작용할 수 있는 환경을 만듭니다.</p>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">2</div>
+      <div class="how-content">
+        <h3>적당량을 손에 덜어 거품을 낸 후 두피 중심으로 마사지</h3>
+        <p>손에서 가볍게 거품을 낸 뒤 두피 전체에 골고루 펴 바르고<br>손끝으로 부드럽게 원을 그리듯 마사지해 주세요.</p>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">3</div>
+      <div class="how-content">
+        <h3>30초~1분 정도 충분히 마사지 후 깨끗하게 헹궈주세요</h3>
+        <p>두피 환경을 편안하게 정돈하는 성분들이<br>충분히 작용할 수 있도록 짧은 시간 여유를 두세요.</p>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">4</div>
+      <div class="how-content">
+        <h3>필요 시 2차 세정</h3>
+        <p>피지 분비가 많거나 스타일링 제품을 사용한 날에는<br>2차 세정을 통해 보다 산뜻한 마무리를 추천드립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════════════════════════
+     [10] 제품 정보 + 신뢰 장치
+     BIAS: Act (마찰 줄이기) + Store (안심)
+     ═══════════════════════════════════════ -->
+<section class="section-white page-bottom">
+  <span class="eyebrow">제품 정보</span>
+
+  <table class="info-table">
+    <tr>
+      <th>제품명</th>
+      <td>리페이블 밸런스 케어 샴푸</td>
+    </tr>
+    <tr>
+      <th>용량</th>
+      <td>500ml</td>
+    </tr>
+    <tr>
+      <th>용기 타입</th>
+      <td>펌프 타입</td>
+    </tr>
+    <tr>
+      <th>사용 기한</th>
+      <td>제조일로부터 36개월 / 개봉 후 12개월</td>
+    </tr>
+    <tr>
+      <th>pH</th>
+      <td>4.5 ~ 5.5 (약산성)</td>
+    </tr>
+    <tr>
+      <th>주요 성분</th>
+      <td>EquiScalp&#8482; (사과 캘러스 추출물), 판테놀, 병풀추출물, 히알루론산</td>
+    </tr>
+    <tr>
+      <th>배송 안내</th>
+      <td>CJ대한통운 / 결제 후 1~3 영업일 이내 발송<br>배송비 3,000원 (30,000원 이상 무료배송)</td>
+    </tr>
+    <tr>
+      <th>교환/반품</th>
+      <td>수령일로부터 7일 이내 가능<br>미개봉 상품에 한하며, 고객 변심에 의한 반품 시 왕복 배송비 부담</td>
+    </tr>
+  </table>
+
+  <div class="trust-badges">
+    <div class="trust-badge"><div class="badge-dot"></div>피부 자극 테스트 완료</div>
+    <div class="trust-badge"><div class="badge-dot"></div>인체적용시험 완료</div>
+    <div class="trust-badge"><div class="badge-dot"></div>약산성 pH</div>
+    <div class="trust-badge"><div class="badge-dot"></div>실리콘 프리</div>
+    <div class="trust-badge"><div class="badge-dot"></div>파라벤 프리</div>
+    <div class="trust-badge"><div class="badge-dot"></div>비건 포뮬러</div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════ -->
+<footer class="footer">
+  <p class="logo">refable</p>
+  <p>
+    두피에 숨겨진 이야기, 리페이블은 한 번 더 읽어봅니다.<br><br>
+    고객센터 : 00-0000-0000<br>
+    운영시간 : 평일 10:00 ~ 17:00 (점심 12:00 ~ 13:00)
+  </p>
+</footer>
+
+
+<!-- ═══════════════════════════════════════
+     FLOATING CTA (하단 고정)
+     ═══════════════════════════════════════ -->
+<div class="floating-cta">
+  <button class="btn-cart">장바구니</button>
+  <button class="btn-buy">바로 구매하기</button>
+</div>
+
+
+</body>
+</html>
